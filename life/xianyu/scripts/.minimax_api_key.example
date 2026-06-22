@@ -1,0 +1,2 @@
+在此文件同目录复制本文件为 .minimax_api_key，并写入一行 Bearer Token（不要引号、不要多余空行）。
+切勿将 .minimax_api_key 提交到 Git。
