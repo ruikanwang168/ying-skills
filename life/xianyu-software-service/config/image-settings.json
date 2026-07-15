@@ -1,0 +1,8 @@
+{
+  "model": "gpt-image-2",
+  "size": "auto",
+  "quality": "auto",
+  "n": 1,
+  "output_size": "1080x1080",
+  "timeout_seconds": 1800
+}
