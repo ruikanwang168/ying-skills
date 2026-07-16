@@ -6,7 +6,7 @@
 
 `xianyu-software-service` 是一个面向 Codex 的闲鱼软件服务商品策划 Skill。
 
-它通过本地 `xianyu_spider` 搜索闲鱼当前公开的软件服务商品，筛除源码、毕设、教程、资料、外挂等污染或高风险内容，再根据多条合格样本中共有的客户场景、痛点、功能词和标题结构，原创生成可用于闲鱼发布的商品策划方案。
+它已经内置 `xianyu_spider` 的 Playwright 搜索能力，可直接搜索闲鱼当前公开的软件服务商品，无需再安装或启动独立爬虫项目。系统筛除源码、毕设、教程、资料、外挂等污染或高风险内容，再根据多条合格样本中共有的客户场景、痛点、功能词和标题结构，原创生成可用于闲鱼发布的商品策划方案。
 
 系统适用于以下方向：
 
@@ -18,9 +18,9 @@
 
 ### 解决的问题
 
-#### 1. 普通联网搜索不等于闲鱼实际供给
+#### 1. 数据来源固定为内置采集脚本
 
-泛互联网调研容易得到过时、无关或不适合闲鱼平台的内容。本系统优先读取本次闲鱼实时搜索样本，用站内商品表达作为选题依据。
+本系统只读取 Skill 内置采集脚本返回的本次闲鱼搜索样本，用站内商品表达作为选题依据，不调用通用网页搜索或其他联网来源补充数据。采集失败或样本不足时会明确停止，不使用外部资料兜底。
 
 #### 2. 软件服务搜索结果污染严重
 
@@ -41,7 +41,7 @@
 ### 系统工作流程
 
 1. 根据服务主题组合闲鱼搜索词。
-2. 调用 `xianyu_spider` 获取当前公开商品。
+2. 调用 Skill 内置的 `collect_xianyu_samples.py` 获取当前公开商品。
 3. 对样本进行分类、筛选和去噪。
 4. 归纳真实场景、客户痛点、功能词和标题结构。
 5. 生成默认 3 个有实质差异的商品选题和完整文案。
@@ -69,7 +69,7 @@ outputs/YYYY-MM-DD-主题/
 
 ### 1. 准备环境
 
-支持 macOS 和 Windows，需要 Python 3.10 或更高版本。`xianyu_spider/` 建议与 `xianyu-software-service/` 放在同一个上级目录。
+支持 macOS 和 Windows，需要 Python 3.10 或更高版本。只需要安装 `xianyu-software-service/` 一个目录。
 
 macOS：
 
@@ -77,7 +77,7 @@ macOS：
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install --upgrade pip
-python3 -m pip install Pillow -r xianyu_spider/requirements.txt
+python3 -m pip install -r xianyu-software-service/requirements.txt
 python3 -m playwright install chromium
 ```
 
@@ -87,7 +87,7 @@ Windows PowerShell：
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install Pillow -r xianyu_spider\requirements.txt
+python -m pip install -r xianyu-software-service\requirements.txt
 python -m playwright install chromium
 ```
 
@@ -167,7 +167,7 @@ API 配置保存在 `xianyu-software-service/.env`，该文件已被 `.gitignore
 不写价格和工期，强调全国远程沟通。
 ```
 
-如果首次搜索时打开闲鱼浏览器，请由用户手动完成登录。不要将账号、密码、Cookie 或登录数据发给 Codex。
+如果首次搜索时打开闲鱼浏览器，请由用户手动完成登录。登录状态默认保存在 Skill 的 `.runtime/playwright-data/` 中，后续自动复用；不要将账号、密码、Cookie 或登录数据发给 Codex，也不要复制该运行目录。
 
 ### 5. 查看结果
 

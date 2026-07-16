@@ -1,4 +1,4 @@
 interface:
   display_name: "闲鱼软件服务策划"
-  short_description: "搜索闲鱼最新软件服务样本，原创生成商品文案和主图"
-  default_prompt: "使用 $xianyu-software-service 搜索闲鱼当前的软件服务商品，筛选后原创策划 3 个商品。"
+  short_description: "内置闲鱼采样能力，生成软件服务商品文案和主图"
+  default_prompt: "使用 $xianyu-software-service 的内置 xianyu_spider 能力搜索闲鱼软件服务商品，筛选后原创策划 3 个商品。"
